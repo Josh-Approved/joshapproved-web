@@ -1,4 +1,5 @@
 ---
+import { APPLE_PROVIDER_TOKEN, appStoreCampaignUrl, playCampaignUrl } from '../../data/campaigns.ts';
 import Base from '../../layouts/Base.astro';
 import Footer from '../../components/Footer.astro';
 import AppIcon from '../../components/AppIcon.astro';
@@ -112,6 +113,16 @@ const iosId = iosHttps?.match(/id(\d+)/)?.[1] ?? null;
 const androidPkg = androidHttps?.match(/[?&]id=([^&]+)/)?.[1] ?? null;
 const iosScheme = iosId ? `itms-apps://itunes.apple.com/app/id${iosId}` : null;
 const androidScheme = androidPkg ? `market://details?id=${androidPkg}` : null;
+// Campaign labels for the install hop (src/data/campaigns.ts): a `from` param
+// on the install link names where the tap came from (the in-app "More from Josh
+// Approved" row sends `from=app-<slug>`); without one it is `install-link`.
+// The stores count these in aggregate; the label never names a person.
+const applePt = APPLE_PROVIDER_TOKEN;
+// Static badges: the app page itself, and the install card the hop reveals.
+const pageIos = iosHttps ? appStoreCampaignUrl(iosHttps, 'app-page') : null;
+const pagePlay = androidHttps ? playCampaignUrl(androidHttps, 'app-page', 'app-page') : null;
+const cardIos = iosHttps ? appStoreCampaignUrl(iosHttps, 'install-link') : null;
+const cardPlay = androidHttps ? playCampaignUrl(androidHttps, 'install-link', 'install-link') : null;
 
 const hasMobileStore = Boolean(iosHttps || androidHttps);
 const hasAnyStore = Boolean(iosHttps || androidHttps || webHttps);
@@ -135,10 +146,15 @@ if (hasMobileStore) {
 
   {/* Smart-link handoff. Runs ONLY when the URL carries ?install=1, so every
       other way of reaching this page behaves exactly as before. */}
-  <script define:vars={{ iosScheme, androidScheme }}>
+  <script define:vars={{ iosScheme, androidScheme, applePt }}>
     (function () {
       var params = new URLSearchParams(window.location.search);
       if (!params.has('install')) return;
+
+      // Same rule as campaignToken() in src/data/campaigns.ts.
+      var ct = String(params.get('from') || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30) || 'install-link';
+      var iosTarget = iosScheme && applePt ? iosScheme + '?pt=' + applePt + '&ct=' + ct + '&mt=8' : iosScheme;
+      var androidTarget = androidScheme ? androidScheme + '&referrer=' + encodeURIComponent('utm_source=joshapproved.com&utm_medium=install-link&utm_campaign=' + ct) : androidScheme;
 
       var ua = navigator.userAgent || '';
       var isIPhone = /iPhone|iPod/.test(ua);
@@ -186,13 +202,13 @@ if (hasMobileStore) {
         // over the rendered page without replacing it (custom schemes don't
         // unload the document). This is the only reliable auto-launch on current
         // iOS. The hidden-iframe trick is suppressed by Safari.
-        afterPaint(function () { window.location.href = iosScheme; });
+        afterPaint(function () { window.location.href = iosTarget; });
         return;
       }
       if (isAndroidPhone) {
         if (!androidScheme) return;
         if (isInAppWebview) { afterPaint(function () { revealCard('android'); }); return; }
-        afterPaint(function () { window.location.href = androidScheme; });
+        afterPaint(function () { window.location.href = androidTarget; });
         return;
       }
 
@@ -234,12 +250,12 @@ if (hasMobileStore) {
 
         <div class="cta-row">
           {app.appStoreUrl && (
-            <a class="badge-link" href={app.appStoreUrl} rel="noopener" aria-label="Download on the App Store">
+            <a class="badge-link" href={pageIos} rel="noopener" aria-label="Download on the App Store">
               <img src="/assets/badges/apple-app-store.svg" alt="Download on the App Store" width="132" height="44" />
             </a>
           )}
           {app.playStoreUrl && (
-            <a class="badge-link" href={app.playStoreUrl} rel="noopener" aria-label="Get it on Google Play">
+            <a class="badge-link" href={pagePlay} rel="noopener" aria-label="Get it on Google Play">
               <img src="/assets/badges/google-play.svg" alt="Get it on Google Play" width="149" height="44" />
             </a>
           )}
@@ -383,12 +399,12 @@ if (hasMobileStore) {
         )}
         <div class="install-stores">
           {iosHttps && (
-            <a class="badge-link" data-store="ios" href={iosHttps} rel="noopener" aria-label="Download on the App Store">
+            <a class="badge-link" data-store="ios" href={cardIos} rel="noopener" aria-label="Download on the App Store">
               <img src="/assets/badges/apple-app-store.svg" alt="Download on the App Store" width="132" height="44" />
             </a>
           )}
           {androidHttps && (
-            <a class="badge-link" data-store="android" href={androidHttps} rel="noopener" aria-label="Get it on Google Play">
+            <a class="badge-link" data-store="android" href={cardPlay} rel="noopener" aria-label="Get it on Google Play">
               <img src="/assets/badges/google-play.svg" alt="Get it on Google Play" width="149" height="44" />
             </a>
           )}
