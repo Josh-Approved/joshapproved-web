@@ -1,4 +1,5 @@
 ---
+import { appStoreCampaignUrl, playCampaignUrl } from '../../data/campaigns.ts';
 import Base from '../../layouts/Base.astro';
 import Footer from '../../components/Footer.astro';
 import AppIcon from '../../components/AppIcon.astro';
@@ -76,12 +77,12 @@ const ogImage = app?.icon ? `/assets/og/${app.slug}.png` : undefined;
           <div class="appcta-links">
             <a class="appcta-primary" href={`/apps/${app.slug}/`}>See the app</a>
             {app.appStoreUrl && (
-              <a class="badge-link" href={app.appStoreUrl} rel="noopener" aria-label="Download on the App Store">
+              <a class="badge-link" href={appStoreCampaignUrl(app.appStoreUrl, 'blog')} rel="noopener" aria-label="Download on the App Store">
                 <img src="/assets/badges/apple-app-store.svg" alt="Download on the App Store" width="120" height="40" />
               </a>
             )}
             {app.playStoreUrl && (
-              <a class="badge-link" href={app.playStoreUrl} rel="noopener" aria-label="Get it on Google Play">
+              <a class="badge-link" href={playCampaignUrl(app.playStoreUrl, 'blog', 'blog')} rel="noopener" aria-label="Get it on Google Play">
                 <img src="/assets/badges/google-play.svg" alt="Get it on Google Play" width="135" height="40" />
               </a>
             )}

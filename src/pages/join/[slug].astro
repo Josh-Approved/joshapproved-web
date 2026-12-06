@@ -11,6 +11,7 @@ import Footer from '../../components/Footer.astro';
 import AppIcon from '../../components/AppIcon.astro';
 import { APPS } from '../../data/apps.ts';
 import { JOIN_APPS } from '../../data/join.ts';
+import { appStoreCampaignUrl, playCampaignUrl } from '../../data/campaigns.ts';
 
 export function getStaticPaths() {
   return JOIN_APPS.map((join) => {
@@ -24,6 +25,11 @@ const { join, app } = Astro.props;
 const title = `Join ${join.thing}`;
 const ogImage = app.icon ? `/assets/og/${app.slug}.png` : undefined;
 const WEDGE = ['No paywall', 'No ads', 'No tracking', 'No accounts'];
+// Campaign-labelled store links: the stores count installs from invites in
+// aggregate (src/data/campaigns.ts). The label names this page, never a person.
+const campaign = `join-${app.slug}`;
+const appStoreHref = app.appStoreUrl ? appStoreCampaignUrl(app.appStoreUrl, campaign) : null;
+const playHref = app.playStoreUrl ? playCampaignUrl(app.playStoreUrl, campaign, 'invite') : null;
 ---
 <Base
   title={`${title} in ${app.name}`}
@@ -71,12 +77,12 @@ const WEDGE = ['No paywall', 'No ads', 'No tracking', 'No accounts'];
       </ol>
       <div class="cta-row">
         {app.appStoreUrl && (
-          <a class="badge-link" href={app.appStoreUrl} rel="noopener" aria-label="Download on the App Store">
+          <a class="badge-link" href={appStoreHref} rel="noopener" aria-label="Download on the App Store">
             <img src="/assets/badges/apple-app-store.svg" alt="Download on the App Store" width="132" height="44" />
           </a>
         )}
         {app.playStoreUrl && (
-          <a class="badge-link" href={app.playStoreUrl} rel="noopener" aria-label="Get it on Google Play">
+          <a class="badge-link" href={playHref} rel="noopener" aria-label="Get it on Google Play">
             <img src="/assets/badges/google-play.svg" alt="Get it on Google Play" width="149" height="44" />
           </a>
         )}
@@ -98,7 +104,7 @@ const WEDGE = ['No paywall', 'No ads', 'No tracking', 'No accounts'];
 
 <script
   is:inline
-  define:vars={{ scheme: join.scheme, pkg: join.androidPackage, playUrl: app.playStoreUrl ?? '' }}
+  define:vars={{ scheme: join.scheme, pkg: join.androidPackage, playUrl: playHref ?? '' }}
 >
   (function () {
     // Same rule as the app's parser: the code is the `s=` value, from the
