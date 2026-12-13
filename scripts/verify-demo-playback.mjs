@@ -17,6 +17,7 @@
 //
 // Exit 0 = all surfaces play. Exit 1 = a demo is static / an asset 404s.
 import { createServer } from 'node:http';
+import { existsSync } from 'node:fs';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
@@ -34,11 +35,15 @@ const MIME = {
   '.woff': 'font/woff', '.xml': 'application/xml', '.txt': 'text/plain',
 };
 
+// The first one that EXISTS, CHROME_PATH winning. This used to take the first
+// non-empty string, which is always the Mac path, so on GitHub's Linux runners
+// it launched a file that isn't there and the check never once passed.
 const CHROME = [
+  process.env.CHROME_PATH,
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/Applications/Chromium.app/Contents/MacOS/Chromium',
-  process.env.CHROME_PATH,
-].find(Boolean);
+  '/usr/bin/google-chrome',
+].find((p) => p && existsSync(p));
 
 function log(ok, msg) { console.log(`${ok ? '  ok ' : 'FAIL '} ${msg}`); }
 const failures = [];
@@ -116,13 +121,13 @@ async function launchChrome() {
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
 
   // Chrome writes the port it picked to this file. Reading it beats parsing the
-  // "DevTools listening" line off stderr, which printed nothing at all on
-  // GitHub's runners from October 2026 and kept this check red on main.
+  // "DevTools listening" line off stderr, whose wording is not a contract.
   const portFile = path.join(userDataDir, 'DevToolsActivePort');
   let said = '';
   let exited = null;
   proc.stderr.on('data', (d) => { said += d.toString(); });
   proc.on('exit', (code) => { exited = code ?? 'killed'; });
+  proc.on('error', (e) => { exited = e.message; });
   const deadline = Date.now() + 60000;
   let wsUrl = null;
   while (!wsUrl) {
