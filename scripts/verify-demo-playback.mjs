@@ -107,13 +107,21 @@ async function launchChrome() {
   const proc = spawn(CHROME, [
     '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
     '--disable-extensions', '--mute-audio', '--remote-debugging-port=0',
-    `--user-data-dir=${userDataDir}`, 'about:blank',
+    `--user-data-dir=${userDataDir}`,
+    // GitHub's Ubuntu image blocks the user namespaces Chrome's sandbox needs, so
+    // Chrome hangs or dies before it opens a port. CI only: the page is our own
+    // build, served from localhost.
+    ...(process.env.CI ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
+    'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
 
   // Chrome prints "DevTools listening on ws://..." to stderr; parse the port.
   const wsUrl = await new Promise((resolve, reject) => {
     let buf = '';
-    const to = setTimeout(() => reject(new Error('Chrome did not report a DevTools endpoint in time')), 15000);
+    const to = setTimeout(
+      () => reject(new Error(`Chrome did not report a DevTools endpoint in time. It said: ${buf.trim().slice(-600) || '(nothing)'}`)),
+      60000
+    );
     proc.stderr.on('data', (d) => {
       buf += d.toString();
       const m = buf.match(/DevTools listening on (ws:\/\/\S+)/);
