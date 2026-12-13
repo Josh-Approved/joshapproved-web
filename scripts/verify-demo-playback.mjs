@@ -162,7 +162,9 @@ class CDP {
   send(method, params = {}, sessionId) {
     const id = ++this.id;
     return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
+      const to = setTimeout(() => reject(new Error(`${method} got no answer in 30s`)), 30000);
+      const settle = (fn) => (v) => { clearTimeout(to); fn(v); };
+      this.pending.set(id, { resolve: settle(resolve), reject: settle(reject) });
       this.ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
     });
   }
@@ -178,7 +180,11 @@ class CDP {
 
 const PROBE = `(async () => {
   const imgs = [...document.querySelectorAll('img.demo-media')];
-  await Promise.all(imgs.map((i) => i.complete ? null : (i.decode().catch(() => {}))));
+  // A lazy image below the fold never starts loading here, so decode() would
+  // wait forever. Ask for them all now.
+  imgs.forEach((i) => { i.loading = 'eager'; });
+  const tooSlow = new Promise((r) => setTimeout(r, 15000));
+  await Promise.race([tooSlow, Promise.all(imgs.map((i) => i.complete ? null : (i.decode().catch(() => {}))))]);
   return imgs.map((img) => {
     const pic = img.closest('picture');
     const animated = !!(pic && [...pic.querySelectorAll('source')].some((s) => (s.media || '').includes('reduced-motion')));
