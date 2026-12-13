@@ -115,20 +115,24 @@ async function launchChrome() {
     'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
 
-  // Chrome prints "DevTools listening on ws://..." to stderr; parse the port.
-  const wsUrl = await new Promise((resolve, reject) => {
-    let buf = '';
-    const to = setTimeout(
-      () => reject(new Error(`Chrome did not report a DevTools endpoint in time. It said: ${buf.trim().slice(-600) || '(nothing)'}`)),
-      60000
-    );
-    proc.stderr.on('data', (d) => {
-      buf += d.toString();
-      const m = buf.match(/DevTools listening on (ws:\/\/\S+)/);
-      if (m) { clearTimeout(to); resolve(m[1]); }
-    });
-    proc.on('exit', (c) => reject(new Error(`Chrome exited early (${c})`)));
-  });
+  // Chrome writes the port it picked to this file. Reading it beats parsing the
+  // "DevTools listening" line off stderr, which printed nothing at all on
+  // GitHub's runners from October 2026 and kept this check red on main.
+  const portFile = path.join(userDataDir, 'DevToolsActivePort');
+  let said = '';
+  let exited = null;
+  proc.stderr.on('data', (d) => { said += d.toString(); });
+  proc.on('exit', (code) => { exited = code ?? 'killed'; });
+  const deadline = Date.now() + 60000;
+  let wsUrl = null;
+  while (!wsUrl) {
+    const [port, wsPath] = (await readFile(portFile, 'utf8').catch(() => '')).trim().split('\n');
+    if (port && wsPath) wsUrl = `ws://127.0.0.1:${port}${wsPath}`;
+    else if (exited !== null || Date.now() > deadline) {
+      const why = exited !== null ? `exited early (${exited})` : 'never opened a DevTools port';
+      throw new Error(`Chrome ${why}. It said: ${said.trim().slice(-600) || '(nothing)'}`);
+    } else await new Promise((r) => setTimeout(r, 100));
+  }
   return { proc, userDataDir, wsUrl };
 }
 
