@@ -17,6 +17,7 @@
 //
 // Exit 0 = all surfaces play. Exit 1 = a demo is static / an asset 404s.
 import { createServer } from 'node:http';
+import { existsSync } from 'node:fs';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
@@ -34,11 +35,15 @@ const MIME = {
   '.woff': 'font/woff', '.xml': 'application/xml', '.txt': 'text/plain',
 };
 
+// The first one that EXISTS, CHROME_PATH winning. This used to take the first
+// non-empty string, which is always the Mac path, so on GitHub's Linux runners
+// it launched a file that isn't there and the check never once passed.
 const CHROME = [
+  process.env.CHROME_PATH,
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/Applications/Chromium.app/Contents/MacOS/Chromium',
-  process.env.CHROME_PATH,
-].find(Boolean);
+  '/usr/bin/google-chrome',
+].find((p) => p && existsSync(p));
 
 function log(ok, msg) { console.log(`${ok ? '  ok ' : 'FAIL '} ${msg}`); }
 const failures = [];
@@ -107,20 +112,32 @@ async function launchChrome() {
   const proc = spawn(CHROME, [
     '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
     '--disable-extensions', '--mute-audio', '--remote-debugging-port=0',
-    `--user-data-dir=${userDataDir}`, 'about:blank',
+    `--user-data-dir=${userDataDir}`,
+    // GitHub's Ubuntu image blocks the user namespaces Chrome's sandbox needs, so
+    // Chrome hangs or dies before it opens a port. CI only: the page is our own
+    // build, served from localhost.
+    ...(process.env.CI ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
+    'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
 
-  // Chrome prints "DevTools listening on ws://..." to stderr; parse the port.
-  const wsUrl = await new Promise((resolve, reject) => {
-    let buf = '';
-    const to = setTimeout(() => reject(new Error('Chrome did not report a DevTools endpoint in time')), 15000);
-    proc.stderr.on('data', (d) => {
-      buf += d.toString();
-      const m = buf.match(/DevTools listening on (ws:\/\/\S+)/);
-      if (m) { clearTimeout(to); resolve(m[1]); }
-    });
-    proc.on('exit', (c) => reject(new Error(`Chrome exited early (${c})`)));
-  });
+  // Chrome writes the port it picked to this file. Reading it beats parsing the
+  // "DevTools listening" line off stderr, whose wording is not a contract.
+  const portFile = path.join(userDataDir, 'DevToolsActivePort');
+  let said = '';
+  let exited = null;
+  proc.stderr.on('data', (d) => { said += d.toString(); });
+  proc.on('exit', (code) => { exited = code ?? 'killed'; });
+  proc.on('error', (e) => { exited = e.message; });
+  const deadline = Date.now() + 60000;
+  let wsUrl = null;
+  while (!wsUrl) {
+    const [port, wsPath] = (await readFile(portFile, 'utf8').catch(() => '')).trim().split('\n');
+    if (port && wsPath) wsUrl = `ws://127.0.0.1:${port}${wsPath}`;
+    else if (exited !== null || Date.now() > deadline) {
+      const why = exited !== null ? `exited early (${exited})` : 'never opened a DevTools port';
+      throw new Error(`Chrome ${why}. It said: ${said.trim().slice(-600) || '(nothing)'}`);
+    } else await new Promise((r) => setTimeout(r, 100));
+  }
   return { proc, userDataDir, wsUrl };
 }
 
@@ -145,7 +162,9 @@ class CDP {
   send(method, params = {}, sessionId) {
     const id = ++this.id;
     return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
+      const to = setTimeout(() => reject(new Error(`${method} got no answer in 30s`)), 30000);
+      const settle = (fn) => (v) => { clearTimeout(to); fn(v); };
+      this.pending.set(id, { resolve: settle(resolve), reject: settle(reject) });
       this.ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
     });
   }
@@ -161,7 +180,11 @@ class CDP {
 
 const PROBE = `(async () => {
   const imgs = [...document.querySelectorAll('img.demo-media')];
-  await Promise.all(imgs.map((i) => i.complete ? null : (i.decode().catch(() => {}))));
+  // A lazy image below the fold never starts loading here, so decode() would
+  // wait forever. Ask for them all now.
+  imgs.forEach((i) => { i.loading = 'eager'; });
+  const tooSlow = new Promise((r) => setTimeout(r, 15000));
+  await Promise.race([tooSlow, Promise.all(imgs.map((i) => i.complete ? null : (i.decode().catch(() => {}))))]);
   return imgs.map((img) => {
     const pic = img.closest('picture');
     const animated = !!(pic && [...pic.querySelectorAll('source')].some((s) => (s.media || '').includes('reduced-motion')));

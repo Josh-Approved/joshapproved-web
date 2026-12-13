@@ -319,7 +319,7 @@ const RAW_APPS: AppRecord[] = [
       bullets: [
         'No analytics, no crash reports, no usage logs. No accounts, so there is nothing to sign up for.',
         'Everything you write about the people in your life stays on your device.',
-        'You keep your own encrypted backup, and share your "Me" manual only when you choose to.',
+        'You can save everything to a file whenever you like, and share your "Me" manual only when you choose to. The file is plain text, so keep it somewhere you trust.',
       ],
     },
   },
