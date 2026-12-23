@@ -164,6 +164,18 @@ if (hasMobileStore) {
       // show a device-aware install card instead of a dead scheme navigation.
       var isInAppWebview = /(FBAN|FBAV|FB_IAB|Instagram|Line\/|Twitter|TikTok|musical_ly|Snapchat|Pinterest|; ?wv\b)/i.test(ua);
 
+      // The card's store buttons are built with the generic `install-link`
+      // label. Give them this link's own label, so a flyer scanned in an in-app
+      // browser or on a tablet still counts as that flyer.
+      function labelCard(m) {
+        m.querySelectorAll('a[data-store]').forEach(function (a) {
+          var u = new URL(a.href);
+          if (u.searchParams.has('ct')) u.searchParams.set('ct', ct);
+          if (u.searchParams.has('referrer')) u.searchParams.set('referrer', 'utm_source=joshapproved.com&utm_medium=install-link&utm_campaign=' + ct);
+          a.href = u.toString();
+        });
+      }
+
       // Do store work ONLY after the full app page has loaded and painted, so
       // the real page is the visible document the whole time. This ordering is
       // the fix for the blank tab: a top-frame scheme navigation fired before
@@ -185,6 +197,7 @@ if (hasMobileStore) {
       function revealCard(platform) {
         var m = document.getElementById('install-modal');
         if (!m) return;
+        labelCard(m);
         m.querySelectorAll('[data-store]').forEach(function (el) {
           el.style.display = el.getAttribute('data-store') === platform ? '' : 'none';
         });
@@ -216,7 +229,7 @@ if (hasMobileStore) {
       // + QR) if we built one (only built when at least one store is live).
       function openModal() {
         var m = document.getElementById('install-modal');
-        if (m) { m.hidden = false; document.documentElement.style.overflow = 'hidden'; }
+        if (m) { labelCard(m); m.hidden = false; document.documentElement.style.overflow = 'hidden'; }
       }
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', openModal);

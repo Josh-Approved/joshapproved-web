@@ -1,6 +1,6 @@
 /**
- * Edge front for the static site. Two jobs, both about giving every page one
- * secure, canonical address:
+ * Edge front for the static site. Two jobs about giving every page one secure,
+ * canonical address, and one about flyers:
  *
  *   1. Canonicalise the URL:
  *        - www.joshapproved.com      -> joshapproved.com   (drop the www)
@@ -8,12 +8,16 @@
  *        - a trailing-slash normalise -> made permanent (301/308) not temporary
  *   2. Set HSTS on every response so browsers refuse to downgrade to http
  *      (clears Cloudflare's "Domains without HSTS" insight for apex + www).
+ *   3. Count scans of flyer QR codes, and show the totals on /scans/
+ *      (scans.js, which spells out exactly what is stored).
  *
  * Everything already canonical falls straight through to the static assets
  * (env.ASSETS), which still applies _redirects and trailing-slash handling.
  * Requires assets.run_worker_first so this runs on every request, including
  * ones that map directly to a built file.
  */
+
+import { countScan, renderScans } from './scans.js';
 
 const CANONICAL_HOST = 'joshapproved.com';
 // 1 year, cover subdomains. No `preload` on purpose: the preload list is a
@@ -41,7 +45,13 @@ export default {
     }
 
     // Already canonical host + scheme: serve the static asset, then add HSTS.
-    const assetRes = await env.ASSETS.fetch(request);
+    let assetRes = await env.ASSETS.fetch(request);
+    countScan(request, assetRes.status, env);
+    if (url.pathname === '/scans/' && request.method === 'GET') {
+      // A conditional request can come back 304 with no body to fill in.
+      if (assetRes.status === 304) assetRes = await env.ASSETS.fetch(new Request(url));
+      if (assetRes.status === 200) assetRes = await renderScans(assetRes, env, url.searchParams.has('test'));
+    }
 
     // Cloudflare emits a temporary 307 for its automatic trailing-slash
     // normalisation (e.g. /about -> /about/). Make it permanent so Google
