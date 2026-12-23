@@ -50,12 +50,17 @@ export function countScan(request, status, env) {
   }
 }
 
-/** Totals per flyer from daily rows: [{ name, week, month, all }]. */
-export function summarize(rows, now = Date.now()) {
+/**
+ * Totals per flyer from daily rows: [{ name, week, month, all }]. Scans labelled
+ * `flyer-test…` are left out unless asked for (/scans/?test=1), so checking that
+ * the counter works never changes the real numbers.
+ */
+export function summarize(rows, now = Date.now(), showTests = false) {
   const totals = new Map(Object.values(FLYERS).map((name) => [name, { name, week: 0, month: 0, all: 0 }]));
   for (const row of rows) {
-    if (String(row.flyer).startsWith('flyer-test')) continue;
-    const name = Object.hasOwn(FLYERS, row.flyer) ? FLYERS[row.flyer] : 'Other flyers';
+    const isTest = String(row.flyer).startsWith('flyer-test');
+    if (isTest && !showTests) continue;
+    const name = isTest ? 'Test scans' : Object.hasOwn(FLYERS, row.flyer) ? FLYERS[row.flyer] : 'Other flyers';
     if (!totals.has(name)) totals.set(name, { name, week: 0, month: 0, all: 0 });
     const total = totals.get(name);
     const scans = Number(row.scans) || 0;
@@ -75,7 +80,7 @@ function table(totals) {
 }
 
 /** Fill the /scans/ page's table in with the current totals. */
-export async function renderScans(page, env) {
+export async function renderScans(page, env, showTests = false) {
   let html;
   try {
     const result = await env.ANALYTICS_SQL.query({
@@ -85,7 +90,7 @@ export async function renderScans(page, env) {
         'GROUP BY flyer, day ORDER BY day DESC LIMIT 5000',
       params: { start: new Date(Date.now() - 90 * DAY).toISOString() },
     });
-    html = table(summarize(result.data));
+    html = table(summarize(result.data, Date.now(), showTests));
   } catch (error) {
     console.error('flyer scan query failed', error?.message);
     html = '<p>The counts aren\'t available right now. That happens when no flyer has been scanned in 90 days, or when Cloudflare can\'t answer. Try again in a minute.</p>';

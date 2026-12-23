@@ -50,7 +50,7 @@ export default {
     if (url.pathname === '/scans/' && request.method === 'GET') {
       // A conditional request can come back 304 with no body to fill in.
       if (assetRes.status === 304) assetRes = await env.ASSETS.fetch(new Request(url));
-      if (assetRes.status === 200) assetRes = await renderScans(assetRes, env);
+      if (assetRes.status === 200) assetRes = await renderScans(assetRes, env, url.searchParams.has('test'));
     }
 
     // Cloudflare emits a temporary 307 for its automatic trailing-slash

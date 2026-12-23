@@ -45,4 +45,5 @@ test('totals split by window, hide unknown labels, and skip test scans', () => {
     { name: 'WOD gym', week: 0, month: 0, all: 0 },
     { name: 'Other flyers', week: 1, month: 1, all: 1 },
   ]);
+  assert.deepEqual(summarize(rows, now, true).at(-1), { name: 'Test scans', week: 9, month: 9, all: 9 });
 });
