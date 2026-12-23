@@ -6,14 +6,15 @@
  * These are the stores' own aggregate counts: a label names the page or app the
  * tap came from, never the person. Apple reports a campaign once it has 5 or
  * more first-time downloads; Google Play shows UTM-tagged installs in its
- * acquisition reports. Nothing is logged here.
+ * acquisition reports. Nothing is logged here; the one thing we count ourselves is
+ * scans of printed flyers (worker/scans.js).
  *
  * Apple needs two values: `pt` (the account's provider token, the same for every
  * app) and `ct` (the campaign). The provider token is read off App Store Connect
- * (Apps, Analytics, Acquisition, Campaigns, "Generate a campaign link"). Until it
- * is filled in, App Store links stay untagged and Google Play links are tagged.
+ * (Apps, Analytics, Acquisition, Campaigns, "Generate a campaign link"). It is part
+ * of every public campaign link, not a secret.
  */
-export const APPLE_PROVIDER_TOKEN = '';
+export const APPLE_PROVIDER_TOKEN = '128837097';
 
 /** A campaign label both stores accept: lowercase letters, digits and hyphens, at most 30 characters. */
 export function campaignToken(raw: string | null | undefined, fallback = 'site'): string {
