@@ -25,6 +25,8 @@ export interface JoinApp {
   androidPackage: string;
   /** What is being shared, in a sentence ("a grocery list"). */
   thing: string;
+  /** Anything else that gets shared by joining, said before the person joins. */
+  alsoShared?: string;
 }
 
 export const JOIN_APPS: JoinApp[] = [
@@ -33,5 +35,7 @@ export const JOIN_APPS: JoinApp[] = [
     scheme: 'grocerylist',
     androidPackage: 'com.joshapproved.grocerylist',
     thing: 'a grocery list',
+    alsoShared:
+      'Joining also shares kits, the bundles of items you save to add in one tap. Everyone on the list gets all of yours, now and later, and you get all of theirs. Kits are also passed on to anyone else each of you shares a list with.',
   },
 ];

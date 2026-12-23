@@ -6,6 +6,7 @@ app: "grocery-list"
 kind: "alternative"
 competitors: ["Bring!", "AnyList", "OurGroceries", "Out of Milk", "Listonic"]
 published: "2026-07-09"
+updated: "2026-12-23"
 ---
 
 If you have searched for a shared grocery list app, you have met the pattern. The list itself is simple and mostly free. The catch is somewhere else: you have to make an account to share with the person you live with, or the free version carries ads, or the app quietly adds items you did not put on the list.
@@ -20,7 +21,7 @@ Across the well-known shopping list apps (Bring!, AnyList, OurGroceries, Out of 
 
 - **No account.** You share a list with a link or a QR code, phone to phone. No sign-up.
 - **No ads, ever.** Your list contains only what you typed. No sponsored items, no auto-added anything.
-- **Your data stays with you.** Shared changes pass between your phones encrypted end to end, through free public relays I do not run and cannot read.
+- **Your data stays with you.** Shared changes pass between your phones encrypted end to end, through free public relays I do not run and cannot read. Sharing a list also shares all of your kits, the bundles of items you save to add in one tap, and kits you receive are passed on to everyone else you share a list with. The [privacy page](https://github.com/Josh-Approved/grocery-list/blob/main/PRIVACY.md) covers that, and which other companies are involved.
 - **No paywall.** The whole app is the free app. There is a donate link with no lock behind it.
 
 ## Where the paid apps still do more

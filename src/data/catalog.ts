@@ -120,13 +120,17 @@ const RAW_APPS: AppRecord[] = [
     body: [
       'Make a grocery list, add items as they come to mind, and check them off at the store. Share the list with anyone in your household by sending a link or showing a QR code: no account, nothing to sign up for.',
       "Once a list is shared, everyone's phone stays in sync: add milk on your way home and it shows up on your partner's list, check something off and it clears for everyone. The syncing runs through free public drop boxes I do not run and cannot read, and the merging happens on each phone, so you all see the same list without a server of mine in the middle.",
+      'You can also save kits, which are bundles of items you add to a list in one tap. Your kits are shared along with your lists. Share or join any list and everyone on it gets all of your kits, and you get all of theirs. Kits you receive are passed on to everyone else you share a list with. If one person edits or deletes a kit, it changes for the others too.',
     ],
     privacy: {
       headline: 'What this app collects',
       bullets: [
-        'No analytics, no crash reports, no usage logs. No accounts, so there is nothing to sign up for.',
-        'Your lists live on your device. A shared list is passed, encrypted end-to-end, through free public drop boxes I do not run and cannot read.',
-        'Nothing about what you buy ever reaches me. There is no server of mine in the path.',
+        'No accounts, no analytics, and no usage logs. I never see your lists or your kits.',
+        "Your lists live on your phone. A shared list is passed, encrypted end-to-end, through free public drop boxes I do not run and cannot read. They can see your phone's internet address and when it syncs, and they keep the latest scrambled copy so a phone that was closed can catch up.",
+        'Your kits stay on your phone until you share or join a list. After that, everyone you share any list with gets all of them, and their phones pass them on to everyone they share a list with.',
+        'Each time it starts, the app asks Expo, the company that makes its update tool, whether there is a new version. Expo gets your internet address, the app version, whether you are on iPhone or Android, a random ID for your copy of the app, and the error message if the last start failed.',
+        "On Android, share codes are scanned with Google's barcode reader. The picture stays on your phone, but the reader tells Google your phone model, the app version, a random ID, and how well it is working.",
+        'A file exported from version 1.0.15 or earlier holds the key to every shared list in it. Anyone who has that file can open those lists and change them, even after you update the app. It also leaves out your kits.',
       ],
     },
   },

@@ -50,6 +50,8 @@ const playHref = app.playStoreUrl ? playCampaignUrl(app.playStoreUrl, campaign, 
         and you'll both see the same list, kept up to date as you shop.
       </p>
 
+      {join.alsoShared && <p class="also">{join.alsoShared}</p>}
+
       <div class="state" data-state="ready" hidden>
         <a class="btn primary open" href="#" data-open>Open in {app.name}</a>
         <p class="hint" data-desktop hidden>
@@ -181,6 +183,12 @@ const playHref = app.playStoreUrl ? playCampaignUrl(app.playStoreUrl, campaign, 
     font-size: 19px;
     line-height: 1.45;
     color: var(--fg);
+    margin: 0 0 24px;
+  }
+  .also {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--fg-muted);
     margin: 0 0 24px;
   }
   .state {
