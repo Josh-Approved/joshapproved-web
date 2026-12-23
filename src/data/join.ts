@@ -36,6 +36,6 @@ export const JOIN_APPS: JoinApp[] = [
     androidPackage: 'com.joshapproved.grocerylist',
     thing: 'a grocery list',
     alsoShared:
-      'Joining also shares kits, the bundles of items you save to add in one tap. Everyone on the list gets all of yours, now and later, and you get all of theirs. Kits are also passed on to anyone else each of you shares a list with.',
+      "Joining also shares kits, the bundles of items you save to add in one tap. Everyone on the list gets all of yours, now and later, and you get all of theirs. Everyone's phone also passes kits on to anyone else they share a list with, and so on. If anyone edits or deletes a kit, the same happens for the others.",
   },
 ];

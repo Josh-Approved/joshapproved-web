@@ -23,16 +23,16 @@ This is the part most apps use to justify an account or a subscription, so it is
 
 That is a real decision with a real cost to me: I have no analytics, so I cannot watch what people do with the app. I made that trade on purpose. It means I depend on you to tell me what is broken or missing.
 
-Kits work differently. A kit is a bundle of items you save so you can add them in one tap, and your kits belong to your phone, not to one list. When you share or join any list, everyone on it gets all of your kits, and you get all of theirs. Kits you receive are passed on to everyone else you share a list with. If one person edits or deletes a kit, it changes for the others too.
+Kits work differently. A kit is a bundle of items you save so you can add them in one tap, and your kits belong to your phone, not to one list. When you share or join any list, everyone on it gets all of your kits, and you get all of theirs. Everyone's phone passes kits on to anyone else they share a list with, so yours can reach people you never shared with. If anyone edits or deletes a kit, the same happens for the others.
 
 Two more things. Each time the app starts, it asks Expo, the company that makes its update tool, whether there is a new version, and that request carries a random ID for your copy of the app. And a file you exported from version 1.0.15 or earlier holds the key to every shared list in it. Anyone who has that file can open those lists and change them, even after you update the app. The [privacy page](https://github.com/Josh-Approved/grocery-list/blob/main/PRIVACY.md) covers all of this, including the other companies involved.
 
 ## Why I built it
 
-I kept running into the same thing. The shared list is the feature everyone actually wants, and it is the feature every popular grocery app attaches something to. If you have used Bring!, AnyList, or OurGroceries and bounced off the forced sign-up, the ads, or the version that adds items you never put there, this is the same shape of tool with none of that. Your list contains only what you typed. No advertiser items, no suggestions pushed from a server, no upsell for the part you came for.
+I kept running into the same thing. The shared list is the feature everyone actually wants, and it is the feature every popular grocery app attaches something to. If you have used Bring!, AnyList, or OurGroceries and bounced off the forced sign-up, the ads, or the version that adds items you never put there, this is the same shape of tool with none of that. Nothing gets on your list unless you or someone you share it with puts it there. No advertiser items, no suggestions pushed from a server, no upsell for the part you came for.
 
 ## Get it
 
 Grocery List is on the App Store and Google Play, free. The whole app is the free app. It is open source, so you do not have to take my word for any of the privacy claims: the code is on GitHub with my name on it.
 
-Grocery List is supported by the people who use it. No ads, no subscriptions, no data harvest. What keeps it going is whether it turns out to be worth a few dollars to you. If it is, there is a donate link, and the app is the same either way.
+Grocery List is supported by the people who use it. No ads, no subscriptions, no data harvest. What keeps it going is whether it turns out to be worth a few dollars to you. If it is, there is a tip jar in the app, and the app is the same either way.
