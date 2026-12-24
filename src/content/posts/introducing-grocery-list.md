@@ -21,7 +21,7 @@ There is no account. You do not sign up, you do not hand over an email, and you 
 
 This is the part most apps use to justify an account or a subscription, so it is worth being clear about. Your lists live on your phone. When you share one, the changes pass between your phones encrypted end to end, through free public relays that I do not run and cannot read. The merging happens on each device, so you both see the same list without a server of mine in the middle. The relays can see your phone's internet address and when it syncs, and they keep the latest scrambled copy so a phone that was closed can catch up. I never see what is on your list.
 
-That is a real decision with a real cost to me: I have no analytics, so I cannot watch what people do with the app. I made that trade on purpose. It means I depend on you to tell me what is broken or missing.
+That is a real decision with a real cost to me: I put no analytics in it, so I cannot watch what people do with the app. I made that trade on purpose. It means I depend on you to tell me what is broken or missing.
 
 Kits work differently. A kit is a bundle of items you save so you can add them in one tap, and your kits belong to your phone, not to one list. When you share or join any list, everyone on it gets all of your kits, and you get all of theirs. Everyone's phone passes kits on to anyone else they share a list with, so yours can reach people you never shared with. If anyone edits or deletes a kit, the same happens for the others.
 

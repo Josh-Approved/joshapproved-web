@@ -104,7 +104,7 @@ const RAW_APPS: AppRecord[] = [
     slug: 'grocery-list',
     name: 'Grocery List',
     tagline: 'A shared grocery list the whole household keeps in sync. No paywall, no ads, no tracking, no accounts.',
-    description: 'Make a list, share it with a link, and everyone adds and checks off items together in real time. Your data stays with you.',
+    description: 'Make a list, share it with a link, and everyone adds and checks off items together in real time. I never see your lists.',
     value: 'One shared list your whole household keeps in sync. Add milk on your way home and it shows up on their phone.',
     tag: 'util',
     platforms: ['ios', 'android'],

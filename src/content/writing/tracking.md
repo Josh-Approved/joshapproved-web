@@ -37,4 +37,4 @@ That has a real cost and it lands on me: I'm partly blind. I don't know which fe
 
 So your data stays with you. There's no server collecting a record of what you did, because there's no server. No stored profile to leak, sell, or hand over, and no database that changes meaning the day a company is acquired.
 
-You don't have to take my word for any of this. The apps are open source. If you want to confirm that none of this is being recorded, the code is right there, and so is a person whose name is on it.
+You don't have to take my word for any of this. The apps are open source. If you want to confirm that I'm not recording any of this, the code is right there, and so is a person whose name is on it.

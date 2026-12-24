@@ -21,7 +21,7 @@ Across the well-known shopping list apps (Bring!, AnyList, OurGroceries, Out of 
 
 - **No account.** You share a list with a link or a QR code, phone to phone. No sign-up.
 - **No ads, ever.** Nothing gets on your list unless you or someone you share it with puts it there. No sponsored items, no auto-added anything.
-- **Your data stays with you.** Shared changes pass between your phones encrypted end to end, through free public relays I do not run and cannot read. Sharing a list also shares all of your kits, the bundles of items you save to add in one tap. Everyone's phone passes kits on to anyone else they share a list with, so yours can reach people you never shared with. If anyone edits or deletes a kit, the same happens for the others. The [privacy page](https://github.com/Josh-Approved/grocery-list/blob/main/PRIVACY.md) covers that, and which other companies are involved.
+- **I never see your lists.** Shared changes pass between your phones encrypted end to end, through free public relays I do not run and cannot read. Sharing a list also shares all of your kits, the bundles of items you save to add in one tap. Everyone's phone passes kits on to anyone else they share a list with, so yours can reach people you never shared with. If anyone edits or deletes a kit, the same happens for the others. The [privacy page](https://github.com/Josh-Approved/grocery-list/blob/main/PRIVACY.md) covers that, and which other companies are involved.
 - **No paywall.** The whole app is the free app. There is a tip jar with no lock behind it.
 
 ## Where the paid apps still do more
