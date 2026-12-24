@@ -21,7 +21,7 @@ Popular interval timers (Seconds, Interval Timer, and the various Tabata timers)
 - **No paywall.** Custom intervals, Tabata, multiple workouts, background timing: all of it is in the app, free, the first time.
 - **No ads.** Nothing plays between your rounds.
 - **No account.** Open the app and start. No sign-up.
-- **Your data stays with you.** The timer runs on your phone, your timers are never sent to me, and there is no analytics in it at all.
+- **Your data stays with you.** The timer runs on your phone, your timers are never sent to me, and I put no analytics of my own in it.
 
 ## Where a paid app still wins
 

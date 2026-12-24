@@ -17,7 +17,7 @@ export const FAQ: Record<string, Faq[]> = {
   'free-workout-timer': [
     { q: 'Is Workout Timer free?', a: 'Yes. Every feature is in the app for free, including custom intervals and Tabata. No paywall, no ads.' },
     { q: 'Does the timer keep running when the screen is off?', a: 'Yes. It keeps time in the background, so locking the phone or switching apps does not stop the count.' },
-    { q: 'Do you track my workouts?', a: "No. There is no account and no analytics, and I don't track what you do. I never get your timers from the app." },
+    { q: 'Do you track my workouts?', a: "No. There is no account, and I don't track what you do. I never get your timers from the app." },
     { q: 'Can I use Workout Timer to run a group class?', a: "Yes. Class mode (beta) lets an instructor run one workout across a room of phones. Everyone scans the instructor's class code, every phone runs the workout in step with its own sounds, and the instructor's pause and skip reach every phone at once. No one needs an account." },
   ],
   'packing-list': [
@@ -30,7 +30,7 @@ export const FAQ: Record<string, Faq[]> = {
   'home-maintenance': [
     { q: 'Is Home Upkeep free?', a: 'Yes. The whole app is free, with no paywall, no ads, and no subscription. The appliance registry and the reminders are all in the free app.' },
     { q: 'Do I need an account?', a: 'No account and no sign-up. Open it and add your first task.' },
-    { q: 'Will it nag me?', a: 'No. One reminder when a task is due, on a schedule you set yourself. There are no streaks, no badges, and no daily prompts.' },
+    { q: 'Will it nag me?', a: 'By default you get a reminder when a task is due, then up to three more, a week apart, until you mark it done. You can change that or turn it off. There are no streaks and no badges.' },
     { q: 'What happens when I mark a task done?', a: 'The next due date sets itself from the day you did the work, so a job done early or late keeps its own rhythm instead of drifting.' },
     { q: 'Can I get my data out?', a: "Yes. Export it to a file whenever you want, and import it back on another phone. The file isn't encrypted, so keep it somewhere safe." },
   ],

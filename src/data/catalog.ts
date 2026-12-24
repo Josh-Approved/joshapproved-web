@@ -186,7 +186,7 @@ const RAW_APPS: AppRecord[] = [
     network: 'Stores, and an update check in 1.0.5 and earlier',
     license: 'MIT',
     body: [
-      'Start from a library of about 60 common maintenance tasks, from the HVAC filter to the gutters to the smoke detectors, each with a sensible schedule you can change. Mark one done with a tap and the next due date sets itself from the day you actually did the work. You get one reminder when something is due, with no streaks and no nagging.',
+      'Start from a library of about 60 common maintenance tasks, from the HVAC filter to the gutters to the smoke detectors, each with a sensible schedule you can change. Mark one done with a tap and the next due date sets itself from the day you actually did the work. You get a reminder when something is due, then a few follow-ups you can change or turn off. No streaks.',
       "Keep each appliance's brand, model, serial number, and purchase year in the app, so you are not up a stepladder with a flashlight the next time you need them. Find manual opens a search for that exact model's documentation in one tap. It is saved on your phone, there are no accounts, and you can export it to a file any time.",
     ],
     privacy: {
@@ -195,7 +195,7 @@ const RAW_APPS: AppRecord[] = [
         "No accounts, and I don't track what you do. I never get your tasks or appliances from the app.",
         "Your tasks and appliances are saved on your phone, and in your phone's own iCloud or Android backup if you have it on. A reminder shows the task's name on your screen, lock screen included.",
         "You can export what you have saved to a file. The file isn't encrypted, so anyone who has it can read it.",
-        "Find manual opens a DuckDuckGo search for the appliance's brand and model, only when you tap it.",
+        "Find manual opens a DuckDuckGo search for the appliance's brand and model (or its name, if you've entered neither), only when you tap it.",
         "Version 1.0.5 and earlier ask Expo, the company that makes their update tool, whether there is a new version each time they start. Expo gets your internet address, the app version, whether you are on iPhone or Android, a random ID for your copy of the app, and part of the error message if the last start failed. Later versions don't contact Expo.",
         "Opening Support or a rating request contacts Apple or Google. They handle any payment or review.",
       ],
@@ -221,14 +221,14 @@ const RAW_APPS: AppRecord[] = [
     license: 'MIT',
     body: [
       "Plays a beep, counts down, and gets out of your way. No sign-in, no email, no paywall. That's the whole app.",
-      'Build your own intervals or pick a preset. Works in portrait or landscape on the floor next to you. Your data stays with you: no accounts, no tracking, no analytics.',
+      'Build your own intervals or pick a preset. Works in portrait or landscape on the floor next to you. Your data stays with you: no accounts, no tracking.',
       "Running a group class? Class mode (beta) keeps a room of phones in step: everyone scans your class code, then your pause and skip reach every phone at the same moment, and each person hears the cues in their own headphones.",
     ],
     privacy: {
       headline: 'What this app collects',
       bullets: [
         "No accounts, and I don't track what you do. I never get your timers from the app.",
-        "Your timers are saved on your phone, and on Android in your phone's own backup if you have it on.",
+        "Your timers are saved on your phone, and on Android in your phone's own backup if you have it on. iPhone backups leave them out.",
         "In class mode the workout travels inside the class code. Your pause and skip pass between the phones, end-to-end encrypted, through free public relays I do not run and cannot read. They can see each phone's internet address.",
         "While a workout runs, your timer's name shows on your screen, lock screen included.",
         "Version 1.2.2 and earlier ask Expo, the company that makes their update tool, whether there is a new version each time they start. Expo gets your internet address, the app version, whether you are on iPhone or Android, a random ID for your copy of the app, and part of the error message if the last start failed. Later versions don't contact Expo.",
@@ -264,7 +264,7 @@ const RAW_APPS: AppRecord[] = [
         "No analytics, no accounts, and I don't track what you do.",
         "Your question and the page's text go to the AI built into Chrome, on your computer. They are never sent to me.",
         "On a YouTube video, the extension asks YouTube for the captions, or reads the transcript on the page.",
-        "The extension saves nothing. Close it and your question and answer are gone, unless you opened the answer in a new tab.",
+        "The extension saves nothing. Close it and your question and answer are gone, unless you opened the answer in a new tab. Chrome may list that tab in your history, under your question.",
         "Requires Chrome with Gemini Nano available. See the popup for one-time setup.",
       ],
     },
@@ -297,7 +297,7 @@ const RAW_APPS: AppRecord[] = [
         "The page text is processed inside Chrome. It is never sent to me.",
         "For a video summary, the extension asks YouTube for the captions, or reads the transcript on the page.",
         "It saves two settings, your last format and language. It does not save your pages or summaries.",
-        "Summarizing an open page works offline once the AI model is installed.",
+        "Summarizing an article you already have open works offline once the AI model is installed.",
       ],
     },
   },
