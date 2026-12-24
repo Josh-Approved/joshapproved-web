@@ -41,7 +41,7 @@ export const FAQ: Record<string, Faq[]> = {
   ],
   'relationships': [
     { q: 'Is Relationships free?', a: 'Yes. The whole app is free, with no paywall, no ads, and no subscription.' },
-    { q: 'Where is my information about people stored?', a: 'On your device. There is no account, and nothing you write about the people in your life reaches me.' },
+    { q: 'Where is my information about people stored?', a: 'On your phone, and in your phone\'s own backup if you have one. There is no account, and the app never sends what you write about people to me.' },
     { q: 'Does it use streaks or notifications to keep me in the app?', a: 'No. It has gentle reminders you set yourself, and none of the streaks, badges, or engagement nudges other apps use.' },
   ],
   'ask-ai': [
