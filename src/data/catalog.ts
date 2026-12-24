@@ -164,7 +164,7 @@ const RAW_APPS: AppRecord[] = [
         "Anyone who has a trip's link can see that trip and change it. Deleting a shared trip removes it from your phone only.",
         'Version 1.0.15 and earlier ask Expo, the company that makes their update tool, whether there is a new version each time they start. Expo gets your internet address, the app version, whether you are on iPhone or Android, a random ID for your copy of the app, and part of the error message if the last start failed. Later versions don\'t contact Expo.',
         "On Android, share codes are scanned with Google's barcode reader. The picture stays on your phone, but the reader tells Google your phone model and system version, the app's name and version, a random ID, and how well it is working. Like any connection, it also shows Google your internet address.",
-        'A file exported from version 1.0.15 or earlier holds the key to every shared trip in it. Anyone who has that file can open those trips and change them, even after you update the app. Files from later versions hold your trips, with their items and packers\' names, and no keys.',
+        'Keep files exported from version 1.0.15 or earlier private. Whoever has one can also open the shared trips in it and change them, even after you update the app. Files from later versions hold your trips, with their items and packers\' names, and nothing that opens a shared trip.',
       ],
     },
   },
