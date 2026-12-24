@@ -31,10 +31,10 @@ There's a second cost that's easy to miss: the data doesn't just sit there. It's
 
 ## What I do instead
 
-My apps don't have analytics in them. Not a stricter analytics, not anonymized analytics. None.
+I don't put analytics in my apps, so I can't see what you do in them. Two tools they're built with do report to their makers: the update check, in the apps that have one, and Google's code scanner on Android. Each app's privacy page says what they send.
 
 That has a real cost and it lands on me: I'm partly blind. I don't know which feature you use most. I don't get a chart when something confuses you. I find out the slower, older way. You email me, or you don't come back and I have to think hard about why. That's a fair price, and the burden of being a little blind belongs on me, not on you.
 
-So your data stays with you. There's no server collecting a record of what you did, because there's no server. No stored profile to leak, sell, or hand over, and no database that changes meaning the day a company is acquired. There is no company.
+So your data stays with you. There's no server collecting a record of what you did, because there's no server. No stored profile to leak, sell, or hand over, and no database that changes meaning the day a company is acquired.
 
-You don't have to take my word for any of this. The apps are open source. If you want to confirm that none of this is being recorded, the code is right there, and so is a person whose name is on it.
+You don't have to take my word for any of this. The apps are open source. If you want to confirm that I'm not recording any of this, the code is right there, and so is a person whose name is on it.
