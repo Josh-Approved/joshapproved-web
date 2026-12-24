@@ -20,7 +20,7 @@ Interval timers are one of the clearest examples of the pattern I keep writing a
 
 ## What it collects
 
-Nothing. No account, no analytics, no ads. The timer runs on your phone and has no reason to phone home, so it does not. You can check that yourself, because the whole app is open source on GitHub.
+No account, no tracking, no ads. The timer runs on your phone, and I never get your timers from the app. The [privacy page](https://github.com/Josh-Approved/workout-timer/blob/main/PRIVACY.md) lists what does go out. You can check that yourself, because the whole app is open source on GitHub.
 
 ## Get it
 

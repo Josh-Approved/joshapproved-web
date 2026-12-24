@@ -13,7 +13,7 @@ Version 1.2 is out now on both stores, and the 3 biggest changes in it were not 
 
 ## Why your requests decide what gets built
 
-Workout Timer has no analytics in it. I can't see which screens you open, how long your workouts run, or which features get used. That is on purpose: your data stays with you, and I don't collect it. The trade-off is that I have fewer ways to learn what's working, so I depend on the people who use the app to tell me. The Send feedback button in the app comes straight to me.
+I put no analytics of my own in Workout Timer. I can't see which screens you open, how long your workouts run, or which features get used. That is on purpose: your data stays with you, and I don't collect it. The trade-off is that I have fewer ways to learn what's working, so I depend on the people who use the app to tell me. The Send feedback button in the app comes straight to me.
 
 Here is what came out of that inbox lately.
 
@@ -51,7 +51,7 @@ The request: a way for an instructor to run one workout for a whole room, where 
 
 Class mode does that. The instructor picks a timer and shows a class code. Everyone else opens Workout Timer, taps Class mode, and scans it. From then on every phone runs the same workout in step, each with its own sounds. When the instructor pauses, skips, or goes back, every phone does it at the same moment. Someone who arrives late scans in and lands right where the class is, and a phone that loses signal keeps running on schedule.
 
-Nobody in the room makes an account. The workout itself travels inside the class code. During a class, the instructor's pause and skip pass between phones end-to-end encrypted, through free public relays I don't run and can't read. Outside a class, the only time the app goes online is to check for app updates.
+Nobody in the room makes an account. The workout itself travels inside the class code. During a class, the instructor's pause and skip pass between phones end-to-end encrypted, through free public relays I don't run and can't read. Class mode isn't the only thing that uses the internet, and the [privacy page](https://github.com/Josh-Approved/workout-timer/blob/main/PRIVACY.md) lists the rest.
 
 It's labeled beta because a room full of different phones is hard to test from one desk. If you run a class with it, the Send feedback link on the Class mode screen is the fastest way to tell me how it went.
 
