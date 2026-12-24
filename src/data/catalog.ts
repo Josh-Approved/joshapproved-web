@@ -114,7 +114,7 @@ const RAW_APPS: AppRecord[] = [
     keywords: 'grocery list, shopping list, shared list, household, groceries, no account, free',
     icon: '/assets/app-icons/grocery-list.png',
     demoAlt: 'Adding an item to a shared grocery list and checking it off',
-    permissions: 'None required',
+    permissions: 'Camera, only to scan a share code',
     network: 'Optional',
     license: 'MIT',
     body: [
@@ -125,12 +125,12 @@ const RAW_APPS: AppRecord[] = [
     privacy: {
       headline: 'What this app collects',
       bullets: [
-        'No accounts, no analytics, and no usage logs. I never see your lists or your kits.',
+        'No accounts, and I don\'t track what you do. I never see your lists or your kits.',
         "Your lists live on your phone. A shared list is passed, encrypted end-to-end, through free public drop boxes I do not run and cannot read. They can see your phone's internet address and when it syncs, and they keep the latest scrambled copy so a phone that was closed can catch up.",
         "The app doesn't send your kits to anyone until you tap Share on a list or join one. After that, everyone you share any list with gets all of them, and their phones pass them on to everyone they share a list with, and so on. If anyone edits or deletes a kit, the same happens for the others.",
-        'Each time it starts, the app asks Expo, the company that makes its update tool, whether there is a new version. Expo gets your internet address, the app version, whether you are on iPhone or Android, a random ID for your copy of the app, and the error message if the last start failed.',
-        "On Android, share codes are scanned with Google's barcode reader. The picture stays on your phone, but the reader tells Google your phone model, the app version, a random ID, and how well it is working.",
-        'A file exported from version 1.0.15 or earlier holds the key to every shared list in it. Anyone who has that file can open those lists and change them, even after you update the app. It also leaves out your kits.',
+        'Version 1.0.15 and earlier ask Expo, the company that makes their update tool, whether there is a new version each time they start. Expo gets your internet address, the app version, whether you are on iPhone or Android, a random ID for your copy of the app, and part of the error message if the last start failed. Later versions don\'t contact Expo.',
+        "On Android, share codes are scanned with Google's barcode reader. The picture stays on your phone, but the reader tells Google your phone model and system version, the app's name and version, a random ID, and how well it is working.",
+        'A file exported from version 1.0.15 or earlier holds the key to every shared list in it. Anyone who has that file can open those lists, change them, and get your kits, even after you update the app. Files from later versions hold your lists and kits, and no keys.',
       ],
     },
   },

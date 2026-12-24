@@ -25,7 +25,7 @@ That is a real decision with a real cost to me: I have no analytics, so I cannot
 
 Kits work differently. A kit is a bundle of items you save so you can add them in one tap, and your kits belong to your phone, not to one list. When you share or join any list, everyone on it gets all of your kits, and you get all of theirs. Everyone's phone passes kits on to anyone else they share a list with, so yours can reach people you never shared with. If anyone edits or deletes a kit, the same happens for the others.
 
-Two more things. Each time the app starts, it asks Expo, the company that makes its update tool, whether there is a new version, and that request carries a random ID for your copy of the app. And a file you exported from version 1.0.15 or earlier holds the key to every shared list in it. Anyone who has that file can open those lists and change them, even after you update the app. The [privacy page](https://github.com/Josh-Approved/grocery-list/blob/main/PRIVACY.md) covers all of this, including the other companies involved.
+Two more things. Version 1.0.15 and earlier ask Expo, the company that makes their update tool, whether there is a new version each time they start. Expo gets your internet address, the app version, whether you are on iPhone or Android, and a random ID for your copy of the app. Later versions don't contact Expo. And a file you exported from version 1.0.15 or earlier holds the key to every shared list in it. Anyone who has that file can open those lists, change them, and get your kits, even after you update the app. The [privacy page](https://github.com/Josh-Approved/grocery-list/blob/main/PRIVACY.md) covers all of this, including the other companies involved.
 
 ## Why I built it
 

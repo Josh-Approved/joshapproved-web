@@ -8,7 +8,7 @@ export type Faq = { q: string; a: string };
 
 export const FAQ: Record<string, Faq[]> = {
   'grocery-list': [
-    { q: 'Is Grocery List really free?', a: 'Yes. The whole app is the free app, with no paywall and no locked features. It is supported by optional donations, not ads or subscriptions.' },
+    { q: 'Is Grocery List really free?', a: 'Yes. The whole app is the free app, with no paywall and no locked features. It is supported by optional tips, not ads or subscriptions.' },
     { q: 'Do I need an account to share a list?', a: 'No. You share a list with a link or a QR code, phone to phone. There is no sign-up and no email to hand over.' },
     { q: 'How does the list stay in sync without a server?', a: 'Changes pass between your phones encrypted end to end, through free public relays I do not run and cannot read. The relays keep the latest scrambled copy, so a phone that was closed can catch up. The list merges on each phone, and I never see it.' },
     { q: 'Are my kits shared too?', a: 'Yes, all of them. When you share or join a list, everyone on it gets every kit you have, and you get every kit of theirs. Everyone\'s phone passes kits on to anyone else they share a list with, so yours can reach people you never shared with. If anyone edits or deletes a kit, the same happens for the others. The app doesn\'t send your kits to anyone until you tap Share on a list or join one.' },
